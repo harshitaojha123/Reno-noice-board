@@ -1,40 +1,274 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📢 Reno Notice Board
 
-## Getting Started
+A modern, responsive Notice Board web application built with **Next.js**, **React**, **Prisma ORM**, **MySQL (TiDB Cloud)**, and **Tailwind CSS**.
 
-First, run the development server:
+The application enables administrators to manage campus announcements through a complete CRUD (Create, Read, Update, Delete) workflow with a clean and responsive user interface.
+
+---
+
+## 🚀 Features
+
+- ✅ Create new notices
+- ✅ View all notices
+- ✅ Update existing notices
+- ✅ Delete notices with confirmation
+- ✅ Search notices by title or description
+- ✅ Filter notices by category
+- ✅ Responsive design for desktop and mobile
+- ✅ Server-side validation using API Routes
+- ✅ Persistent storage using Prisma + TiDB Cloud
+- ✅ Optional image URL support
+- ✅ Urgent notices displayed with higher priority
+- ✅ Modern dashboard interface
+- ✅ Toast notifications for user actions
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+- Next.js
+- React
+- Tailwind CSS
+- React Icons
+- React Hot Toast
+
+### Backend
+- Next.js API Routes
+- Prisma ORM
+
+### Database
+- TiDB Cloud (MySQL)
+
+### Authentication
+- Clerk Authentication (optional)
+
+---
+
+# 📂 Project Structure
+
+```
+reno-notice-board/
+│
+├── components/
+│   ├── Dashboard/
+│   ├── Notice/
+│   ├── UI/
+│
+├── hooks/
+│
+├── pages/
+│   ├── api/
+│   ├── index.js
+│   ├── _app.js
+│
+├── prisma/
+│   ├── schema.prisma
+│
+├── styles/
+│   ├── globals.css
+│
+├── public/
+│
+├── package.json
+└── README.md
+```
+
+---
+
+# ⚙️ How to Run the Project Locally
+
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/harshitaojha123/Reno-noice-board.git
+```
+
+---
+
+## 2. Navigate into the project
+
+```bash
+cd Reno-noice-board
+```
+
+---
+
+## 3. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 4. Configure environment variables
+
+Create a `.env` file in the project root.
+
+Example:
+
+```env
+DATABASE_URL="YOUR_DATABASE_URL"
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="YOUR_KEY"
+CLERK_SECRET_KEY="YOUR_SECRET"
+```
+
+---
+
+## 5. Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+---
+
+## 6. Push database schema
+
+```bash
+npx prisma db push
+```
+
+---
+
+## 7. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+# 🗄 Database
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses **Prisma ORM** connected to a **TiDB Cloud MySQL** database.
 
-## Learn More
+Schema includes:
 
-To learn more about Next.js, take a look at the following resources:
+- Title
+- Body
+- Category
+- Priority
+- Publish Date
+- Image URL
+- Created At
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 🔌 API Endpoints
 
-## Deploy on Vercel
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /api/notices | Fetch all notices |
+| POST | /api/notices | Create a notice |
+| PUT | /api/notices/:id | Update a notice |
+| DELETE | /api/notices/:id | Delete a notice |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+# ✅ Validation
+
+Server-side validation is implemented inside the API routes.
+
+The following validations are performed:
+
+- Title is required
+- Body is required
+- Category must be valid
+- Priority must be valid
+- Publish Date must be a valid date
+
+---
+
+# 📱 Responsive Design
+
+The application is fully responsive and works on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile devices
+
+---
+
+# 🔒 Authentication
+
+Clerk Authentication is integrated (or prepared for integration) to support:
+
+- User Sign In
+- User Sign Up
+- User Session Management
+- Logout
+- Display authenticated user's information
+
+---
+
+# 🚀 Deployment
+
+The project is deployed using **Vercel**.
+
+Deployment steps:
+
+1. Push project to GitHub
+2. Import repository into Vercel
+3. Configure environment variables
+4. Deploy
+
+---
+
+# 📌 Future Improvements
+
+Given more time, I would improve the project by:
+
+- Implementing image upload using Cloudinary instead of image URLs.
+- Adding pagination and advanced search.
+- Supporting rich-text notice formatting.
+- Implementing role-based authentication (Admin/User).
+- Adding notice expiration and scheduling.
+- Improving accessibility (WCAG compliance).
+- Adding unit and integration tests.
+- Implementing optimistic UI updates and caching.
+- Adding analytics for notice views.
+- Enhancing dashboard statistics with real-time data.
+
+---
+
+# 🤖 AI Usage
+
+AI tools were used to improve development productivity and code quality.
+
+They assisted with:
+
+- UI/UX brainstorming
+- React component structuring
+- Tailwind CSS styling suggestions
+- Prisma schema refinement
+- API route design
+- Debugging runtime and build errors
+- Improving responsive layouts
+- Documentation writing (README)
+
+All application architecture, integration, testing, debugging, and final implementation decisions were reviewed and completed manually.
+
+---
+
+# 👩‍💻 Author
+
+**Harshita Ojha**
+
+GitHub:
+https://github.com/harshitaojha123
+
+---
+
+## 📄 License
+
+This project was developed as part of the **Reno Platforms Web Development Assignment**.
